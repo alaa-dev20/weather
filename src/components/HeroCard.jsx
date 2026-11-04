@@ -18,8 +18,11 @@ export default function HeroCard({ city, current, today, isFavorite, onToggleFav
         backgroundSize: 'cover', backgroundPosition: 'center',
       }}
     >
-      {/* Overlay opacité 0.25–0.40 selon le thème */}
+      
       <Box sx={{ position: 'absolute', inset: 0, bgcolor: isDark ? 'rgba(11,18,32,0.40)' : 'rgba(255,255,255,0.25)' }} />
+
+
+
 
       <Box sx={{ position: 'relative', p: { xs: 2, md: 3 }, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 2 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
@@ -39,6 +42,8 @@ export default function HeroCard({ city, current, today, isFavorite, onToggleFav
           />
           </Box>
         </Box>
+
+
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <Box>

@@ -30,7 +30,7 @@ export default function CitySearch({ onSelectCity, autoFocus = false, sx }) {
           {...params}
           autoFocus={autoFocus}
           size="small"
-          placeholder="Rechercher une ville..."
+          placeholder="Rechercher une ville....."
           slotProps={{
             input: {
               ...params.InputProps,

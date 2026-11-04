@@ -1,7 +1,6 @@
 import { Paper, BottomNavigation, BottomNavigationAction } from '@mui/material';
 import { NAV_ITEMS } from './Sidebar';
 
-// Visible uniquement < md (mobile)
 export default function BottomNav({ active, onChange }) {
   return (
     <Paper

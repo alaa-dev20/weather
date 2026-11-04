@@ -1,7 +1,6 @@
 import { Box, Card, Typography } from '@mui/material';
 import { describeWeather, round } from '../utils/weather';
 
-// Prend l'heure courante puis un créneau toutes les 3h (12:00, 15:00, 18:00, 21:00 ...)
 function buildSlots(data) {
   const h = data.hourly;
   const start = Math.max(0, h.time.findIndex((t) => t >= data.current.time.slice(0, 13)));
