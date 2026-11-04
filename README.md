@@ -38,7 +38,7 @@ Elle permet de rechercher des villes, consulter les conditions météorologiques
 - Context API : gestion et partage des données entre les composants.
 
 API
-- [Open-Meteo](https://open-meteo.com/) — Weather Forecast API.
+- [Open-Meteo]() — Weather Forecast API.
 - Open-Meteo Geocoding API.
 
 Aucune clé API n'est nécessaire.
@@ -110,7 +110,7 @@ Auteur
 
 **Alaa El Faresse**
 
-- GitHub : [Mon profil GitHub](https://github.com/)
+- GitHub : https://github.com/alaa-dev20
 
 ---
 
