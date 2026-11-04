@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Box, Container, Skeleton } from '@mui/material';
+import { Alert, Box, Skeleton } from '@mui/material';
 import { Droplets, Wind, Thermometer, CloudRain } from 'lucide-react';
 import Sidebar from './components/Sidebar';
 import BottomNav from './components/BottomNav';
@@ -56,11 +56,13 @@ export default function App() {
               opacity: loading ? 0.6 : 1, transition: 'opacity .2s',
             }}
           >
-            {/* Colonne gauche : hero, horaires, graphique */}
+
+
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
               <HeroCard city={city} isFavorite={isFavorite(city)} onToggleFavorite={() => toggleFavorite(city)} current={c} today={{ max: d.temperature_2m_max[0], min: d.temperature_2m_min[0] }} />
 
-              {/* Mobile : les 2 cartes stats sous le hero (slide 6) */}
+
+
               <Box sx={{ display: { xs: 'grid', md: 'none' }, gridTemplateColumns: '1fr 1fr', gap: 1.5 }}>
                 <StatCard icon={Droplets} label="Humidité" value={c.relative_humidity_2m} unit="%" />
                 <StatCard icon={Wind} label="Vent" value={round(c.wind_speed_10m)} unit="km/h" />
@@ -70,7 +72,8 @@ export default function App() {
               <TempChart daily={d} />
             </Box>
 
-            {/* Colonne droite : stats (desktop) + prévisions 7 jours */}
+
+
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
               <Box sx={{ display: { xs: 'none', md: 'grid' }, gridTemplateColumns: '1fr 1fr', gap: 1.5 }}>
                 <StatCard icon={Droplets} label="Humidité" value={c.relative_humidity_2m} unit="%" />

@@ -4,7 +4,7 @@ import { shortDay, round } from '../utils/weather';
 
 export default function TempChart({ daily }) {
   const theme = useTheme();
-  const accent = theme.palette.primary.main; // #38BDF8 dark / #2563EB light
+  const accent = theme.palette.primary.main; 
   const rows = daily.time.map((d, i) => ({
     day: shortDay(d),
     max: round(daily.temperature_2m_max[i]),

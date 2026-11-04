@@ -8,7 +8,6 @@ export const NAV_ITEMS = [
   { id: 'settings', label: 'Réglages', Icon: Settings },
 ];
 
-// Visible uniquement >= md (768px) ; sur mobile c'est la BottomNav.
 export default function Sidebar({ active, onChange }) {
   return (
     <Box
@@ -42,10 +41,13 @@ export default function Sidebar({ active, onChange }) {
               bgcolor: active === id ? 'action.selected' : 'transparent',
             }}
           >
+
             <Icon size={22} />
           </IconButton>
         </Tooltip>
       ))}
+
+      
       <Box sx={{ flexGrow: 1 }} />
       <Tooltip title="Réglages" placement="right">
         <IconButton aria-label="Réglages" onClick={() => onChange('settings')} sx={{ color: 'text.secondary' }}>

@@ -3,7 +3,6 @@ import {
   CloudSnow, CloudLightning, CloudMoon,
 } from 'lucide-react';
 
-// WMO weather codes (Open-Meteo) -> label FR + icône
 export function describeWeather(code, isDay = true) {
   if (code === 0) return { label: 'Ensoleillé', Icon: isDay ? Sun : Moon, color: '#F59E0B' };
   if (code === 1 || code === 2) return { label: 'Partiellement nuageux', Icon: isDay ? CloudSun : CloudMoon, color: '#38BDF8' };
@@ -21,7 +20,6 @@ export const round = (n) => Math.round(n);
 const DAYS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
 const DAYS_LONG = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
 
-// "2026-11-04" -> index du jour de la semaine (sans décalage de fuseau)
 function dayIndex(dateStr) {
   const [y, m, d] = dateStr.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay();

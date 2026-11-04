@@ -4,7 +4,6 @@ import { ThemeProvider as MuiThemeProvider, createTheme, CssBaseline } from '@mu
 const ThemeModeContext = createContext({ mode: 'dark', toggle: () => {} });
 export const useThemeMode = () => useContext(ThemeModeContext);
 
-// Couleurs du design (slide 7)
 const PALETTE = {
   dark: { bg: '#0B1220', card: '#142238', accent: '#38BDF8', text: '#FFFFFF', muted: '#94A3B8', tile: '#0F1B2E' },
   light: { bg: '#F5F8FC', card: '#FFFFFF', accent: '#2563EB', text: '#14233F', muted: '#64748B', tile: '#F1F5FB' },
