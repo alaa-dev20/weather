@@ -6,7 +6,6 @@ Elle permet de rechercher des villes, consulter les conditions météorologiques
 
  Aperçu du projet
 
-<!-- Ajoutez ici vos captures d'écran -->
 
 ![Weather App Preview](./screenshots/weather-app.png)
 
@@ -69,7 +68,7 @@ git clone URL_DU_REPOSITORY
 ### 2. Accéder au projet
 
 ```bash
-cd NOM_DU_PROJET
+cd Nom_Du_Projet
 ```
 
 ### 3. Installer les dépendances
