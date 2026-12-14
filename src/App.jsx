@@ -11,6 +11,7 @@ import TempChart from './components/TempChart';
 import ForecastCard from './components/ForecastCard';
 import { SearchView, SavedView, SettingsView } from './components/Views';
 import { useFavorites } from './hooks/useFavorites';
+import { useWeatherAlerts } from './hooks/useWeatherAlerts';
 import { DEFAULT_CITY, useWeather } from './hooks/useWeather';
 import { round } from './utils/weather';
 
@@ -21,6 +22,7 @@ export default function App() {
   const [nav, setNav] = useState('home');
   const { data, loading, error } = useWeather(city);
   const { favorites, isFavorite, toggleFavorite, clearFavorites } = useFavorites();
+  const { alerts, alertsEnabled, enableAlerts, disableAlerts } = useWeatherAlerts(city, data);
 
   const selectCity = (c) => { setCity(c); setNav('home'); };
 
@@ -36,10 +38,11 @@ export default function App() {
 
         {nav === 'search' && <SearchView onSelectCity={selectCity} />}
         {nav === 'saved' && <SavedView favorites={favorites} onSelectCity={selectCity} onRemove={toggleFavorite} />}
-        {nav === 'settings' && <SettingsView onClearFavorites={clearFavorites} hasFavorites={favorites.length > 0} />}
+        {nav === 'settings' && <SettingsView onClearFavorites={clearFavorites} hasFavorites={favorites.length > 0} alertsEnabled={alertsEnabled} onEnableAlerts={enableAlerts} onDisableAlerts={disableAlerts} weatherAlerts={alerts} />}
 
 
         {nav === 'home' && error && <Alert severity="error">Impossible de charger la météo : {error}</Alert>}
+        {nav === 'home' && alerts.map((alert) => <Alert severity="warning" key={alert.id}><strong>{alert.title} :</strong> {alert.body}</Alert>)}
 
         {nav === 'home' && loading && !data && (
           <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1.4fr 1fr' } }}>

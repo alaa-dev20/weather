@@ -17,17 +17,19 @@ export function useWeather(city) {
     const controller = new AbortController();
     setState((s) => ({ ...s, loading: true, error: null }));
 
-    fetch(buildUrl(city), { signal: controller.signal })
-      .then((r) => {
-        if (!r.ok) throw new Error(`Erreur API (${r.status})`);
-        return r.json();
-      })
-      .then((data) => setState({ data, loading: false, error: null }))
-      .catch((e) => {
-        if (e.name !== 'AbortError') setState({ data: null, loading: false, error: e.message });
-      });
+    const refresh = () => fetch(buildUrl(city), { signal: controller.signal })
+        .then((r) => {
+          if (!r.ok) throw new Error(`Erreur API (${r.status})`);
+          return r.json();
+        })
+        .then((data) => setState({ data, loading: false, error: null }))
+        .catch((e) => {
+          if (e.name !== 'AbortError') setState((s) => ({ ...s, loading: false, error: e.message }));
+        });
+    refresh();
+    const interval = window.setInterval(refresh, 15 * 60 * 1000);
 
-    return () => controller.abort();
+    return () => { window.clearInterval(interval); controller.abort(); };
   }, [city.latitude, city.longitude, city.timezone]);
 
   return state;
@@ -46,4 +48,29 @@ export async function searchCities(query, signal) {
     longitude: c.longitude,
     timezone: c.timezone,
   }));
+}
+
+export async function locateCity(latitude, longitude, signal) {
+  const position = {
+    name: 'Ma position',
+    country: '',
+    latitude,
+    longitude,
+    timezone: 'auto',
+  };
+  const url = 'https://api.bigdatacloud.net/data/reverse-geocode-client' +
+    `?latitude=${latitude}&longitude=${longitude}&localityLanguage=fr`;
+  try {
+    const response = await fetch(url, { signal });
+    if (!response.ok) return position;
+    const place = await response.json();
+    return {
+      ...position,
+      name: place.city || place.locality || place.principalSubdivision || position.name,
+      country: place.countryName || '',
+    };
+  } catch (error) {
+    if (error.name === 'AbortError') throw error;
+    return position;
+  }
 }
