@@ -21,9 +21,6 @@ export default function HeroCard({ city, current, today, isFavorite, onToggleFav
       
       <Box sx={{ position: 'absolute', inset: 0, bgcolor: isDark ? 'rgba(11,18,32,0.40)' : 'rgba(255,255,255,0.25)' }} />
 
-
-
-
       <Box sx={{ position: 'relative', p: { xs: 2, md: 3 }, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 2 }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 1 }}>
           <Box sx={{ display: { xs: 'none', md: 'block' } }}>

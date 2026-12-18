@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 export const DEFAULT_CITY = { name: 'Casablanca', country: 'Maroc', latitude: 33.5731, longitude: -7.5898, timezone: 'Africa/Casablanca' };
 
+
 const buildUrl = ({ latitude, longitude, timezone }) =>
   'https://api.open-meteo.com/v1/forecast' +
   `?latitude=${latitude}&longitude=${longitude}` +
@@ -34,6 +35,8 @@ export function useWeather(city) {
 
   return state;
 }
+
+
 
 export async function searchCities(query, signal) {
   if (!query || query.trim().length < 2) return [];
