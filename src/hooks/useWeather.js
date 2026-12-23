@@ -12,31 +12,43 @@ const buildUrl = ({ latitude, longitude, timezone }) =>
   `&timezone=${encodeURIComponent(timezone || 'auto')}`;
 
 export function useWeather(city) {
-  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const url = buildUrl(city);
+  const [state, setState] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    setState((s) => ({ ...s, loading: true, error: null }));
+    const refresh = async () => {
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error(`Erreur API (${response.status})`);
+        const data = await response.json();
 
-    const refresh = () => fetch(buildUrl(city), { signal: controller.signal })
-        .then((r) => {
-          if (!r.ok) throw new Error(`Erreur API (${r.status})`);
-          return r.json();
-        })
-        .then((data) => setState({ data, loading: false, error: null }))
-        .catch((e) => {
-          if (e.name !== 'AbortError') setState((s) => ({ ...s, loading: false, error: e.message }));
-        });
+        if (!controller.signal.aborted) {
+          setState({ url, data, loading: false, error: null });
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setState((current) => ({
+            url,
+            data: current?.url === url ? current.data : null,
+            loading: false,
+            error: error.message,
+          }));
+        }
+      }
+    };
+
     refresh();
     const interval = window.setInterval(refresh, 15 * 60 * 1000);
 
-    return () => { window.clearInterval(interval); controller.abort(); };
-  }, [city.latitude, city.longitude, city.timezone]);
+    return () => {
+      window.clearInterval(interval);
+      controller.abort();
+    };
+  }, [url]);
 
-  return state;
+  return state?.url === url ? state : { data: null, loading: true, error: null };
 }
-
-
 
 export async function searchCities(query, signal) {
   if (!query || query.trim().length < 2) return [];
