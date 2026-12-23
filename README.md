@@ -4,12 +4,12 @@ Une application météo moderne et responsive développée avec **React**, **Mat
 
 Elle permet de rechercher des villes, consulter les conditions météorologiques actuelles, visualiser les prévisions et explorer l'évolution de la météo à travers des graphiques.
 
- Aperçu du projet
+## Aperçu du projet
 
 
-![Weather App Preview](./screenshots/weather-app.png)
+[Voir la capture dans le portfolio](https://www.alaaelfaresse.tech/#project-weather-app)
 
- Fonctionnalités
+## Fonctionnalités
 
 - 🌍 Recherche de villes grâce à l'API Geocoding d'Open-Meteo.
 - 🌡️ Affichage des informations météorologiques.
@@ -20,7 +20,7 @@ Elle permet de rechercher des villes, consulter les conditions météorologiques
 - 📱 Interface responsive adaptée aux ordinateurs, tablettes et smartphones.
 - 🧭 Navigation adaptative : Sidebar sur desktop et Bottom Navigation sur mobile.
 
- Technologies utilisées
+## Technologies utilisées
 
 ### Frontend
 - React
@@ -29,20 +29,20 @@ Elle permet de rechercher des villes, consulter les conditions météorologiques
 - Recharts
 - Lucide React
 
- React Concepts & Hooks
+## Concepts et hooks React
 - `useState` : gestion des états de l'application.
 - `useEffect` : gestion des effets secondaires et des appels API.
 - `useContext` : partage global du thème et des données.
 - Custom Hooks (`useWeather`) : centralisation et réutilisation de la logique météo.
 - Context API : gestion et partage des données entre les composants.
 
-API
-- [Open-Meteo]() — Weather Forecast API.
-- Open-Meteo Geocoding API.
+## API
+- [Open-Meteo](https://open-meteo.com/en/docs) — Weather Forecast API.
+- [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api).
 
 Aucune clé API n'est nécessaire.
 
-Structure du projet
+## Structure du projet
 
 ```text
 src/
@@ -57,24 +57,24 @@ src/
 └── main.jsx
 ```
 
-Installation et lancement
+## Installation et lancement
 
 ### 1. Cloner le repository
 
 ```bash
-git clone URL_DU_REPOSITORY
+git clone https://github.com/alaa-dev20/weather.git
 ```
 
 ### 2. Accéder au projet
 
 ```bash
-cd Nom_Du_Projet
+cd weather
 ```
 
 ### 3. Installer les dépendances
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 4. Lancer le serveur de développement
@@ -93,7 +93,7 @@ L'application sera accessible sur :
 npm run build
 ```
 
- Objectifs pédagogiques
+## Objectifs pédagogiques
 
 Ce projet m'a permis de mettre en pratique mes connaissances en React et d'approfondir :
 
@@ -105,7 +105,7 @@ Ce projet m'a permis de mettre en pratique mes connaissances en React et d'appro
 - La création d'interfaces responsive avec Material UI.
 - La visualisation de données avec des graphiques.
 
-Auteur
+## Auteur
 
 **Alaa El Faresse**
 
