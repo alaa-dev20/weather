@@ -5,15 +5,25 @@ import { searchCities } from '../hooks/useWeather';
 
 export default function CitySearch({ onSelectCity, autoFocus = false, sx }) {
   const [input, setInput] = useState('');
-  const [options, setOptions] = useState([]);
+  const [result, setResult] = useState(null);
+  const query = input.trim();
+  const options = result?.query === query ? result.options : [];
+  const error = result?.query === query && result.error;
 
   useEffect(() => {
+    if (query.length < 2) return;
     const controller = new AbortController();
     const t = setTimeout(() => {
-      searchCities(input, controller.signal).then(setOptions).catch(() => {});
+      searchCities(query, controller.signal)
+        .then((options) => {
+          if (!controller.signal.aborted) setResult({ query, options });
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setResult({ query, options: [], error: true });
+        });
     }, 300);
     return () => { clearTimeout(t); controller.abort(); };
-  }, [input]);
+  }, [query]);
 
   return (
     <Autocomplete
@@ -30,7 +40,9 @@ export default function CitySearch({ onSelectCity, autoFocus = false, sx }) {
           {...params}
           autoFocus={autoFocus}
           size="small"
-          placeholder="Rechercher une ville....."
+          placeholder="Rechercher une ville"
+          error={Boolean(error)}
+          helperText={error ? 'Recherche indisponible. Réessayez dans un instant.' : undefined}
           slotProps={{
             input: {
               ...params.InputProps,

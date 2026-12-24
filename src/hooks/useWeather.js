@@ -51,10 +51,11 @@ export function useWeather(city) {
 }
 
 export async function searchCities(query, signal) {
-  if (!query || query.trim().length < 2) return [];
-  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=fr&format=json`;
+  const name = query?.trim();
+  if (!name || name.length < 2) return [];
+  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}&count=5&language=fr&format=json`;
   const r = await fetch(url, { signal });
-  if (!r.ok) return [];
+  if (!r.ok) throw new Error("La recherche météo est indisponible.");
   const json = await r.json();
   return (json.results || []).map((c) => ({
     name: c.name,
