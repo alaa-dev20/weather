@@ -12,6 +12,7 @@ export default function Sidebar({ active, onChange }) {
   return (
     <Box
       component="nav"
+      aria-label="Navigation météo"
       sx={{
         display: { xs: 'none', md: 'flex' },
         flexDirection: 'column',
@@ -34,6 +35,7 @@ export default function Sidebar({ active, onChange }) {
         <Tooltip key={id} title={label} placement="right">
           <IconButton
             aria-label={label}
+            aria-current={active === id ? 'page' : undefined}
             onClick={() => onChange(id)}
             sx={{
               width: 44, height: 44, borderRadius: 3,
@@ -50,7 +52,7 @@ export default function Sidebar({ active, onChange }) {
       
       <Box sx={{ flexGrow: 1 }} />
       <Tooltip title="Réglages" placement="right">
-        <IconButton aria-label="Réglages" onClick={() => onChange('settings')} sx={{ color: 'text.secondary' }}>
+        <IconButton aria-label="Réglages" aria-current={active === 'settings' ? 'page' : undefined} onClick={() => onChange('settings')} sx={{ color: 'text.secondary' }}>
           <Settings size={22} />
         </IconButton>
       </Tooltip>

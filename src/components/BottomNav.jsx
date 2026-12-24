@@ -11,9 +11,9 @@ export default function BottomNav({ active, onChange }) {
         borderRadius: 4, overflow: 'hidden',
       }}
     >
-      <BottomNavigation showLabels={false} value={active} onChange={(_, v) => onChange(v)} sx={{ bgcolor: 'background.paper' }}>
+      <BottomNavigation component="nav" aria-label="Navigation météo" showLabels={false} value={active} onChange={(_, v) => onChange(v)} sx={{ bgcolor: 'background.paper' }}>
         {NAV_ITEMS.map(({ id, label, Icon }) => (
-          <BottomNavigationAction key={id} value={id} aria-label={label} icon={<Icon size={22} />} />
+          <BottomNavigationAction key={id} value={id} label={label} aria-current={active === id ? 'page' : undefined} icon={<Icon size={22} />} />
         ))}
       </BottomNavigation>
     </Paper>
